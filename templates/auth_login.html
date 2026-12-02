@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Вхід — Inventory Management API{% endblock %}
+
+{% block content %}
+<section class="card auth-card">
+  <h1>Вхід співробітника</h1>
+  <p class="muted">Аутентифікація через стандартну сесію Django та Cookies.</p>
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="/login/" class="form-grid" id="login-form">
+    {% csrf_token %}
+    <label>
+      Логін (username)
+      <input type="text" name="username" value="{{ username|default:'' }}" required autofocus>
+    </label>
+    <label>
+      Пароль
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit" class="btn btn-primary">Увійти</button>
+  </form>
+
+  <div class="auth-links">
+    <a href="/register/">Створити новий акаунт</a>
+    <a href="/password-reset/">Забули пароль? Скинути через email</a>
+  </div>
+</section>
+{% endblock %}

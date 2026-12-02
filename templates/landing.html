@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Ласкаво просимо — Inventory Management API{% endblock %}
+
+{% block content %}
+<section class="card hero-card">
+  <h1>Система управління складськими запасами</h1>
+  <p class="muted">
+    Ведення обліку товарів, керування складами, контроль руху (IN / OUT / TRANSFER),
+    динамічний розрахунок залишків у PostgreSQL, кешування звітів у Redis та експорт у JSON/CSV.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/login/">Увійти в акаунт</a>
+    <a class="btn btn-secondary" href="/register/">Зареєструватися</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Швидкий вхід в один клік (тестові акаунти)</h2>
+  <p class="muted">Натисніть на обраного користувача, щоб одразу увійти в сервіс без ручного введення даних:</p>
+  <div class="demo-grid">
+    {% for u in demo_users %}
+      <div class="demo-tile">
+        <div>
+          <strong>{{ u.username }}</strong>
+          <div class="small muted">{{ u.email|default:"без email" }}</div>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/demo-login/{{ u.username }}/">Увійти</a>
+      </div>
+    {% empty %}
+      <p class="muted">Тестові акаунти ще не створені.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Звіти та експорт — Inventory Management API{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Загальний звіт по складах (Redis-кеш) та експорт</h1>
+  <p class="muted">
+    Кеш автоматично скидається при створенні нової транзакції. Експорт формується через Pandas у JSON та CSV.
+  </p>
+
+  <div class="hero-actions">
+    <button type="button" id="refresh-report-btn" class="btn btn-primary">Оновити звіт</button>
+    <a class="btn btn-secondary" href="/api/reports/export/json/">Завантажити JSON</a>
+    <a class="btn btn-secondary" href="/api/reports/export/csv/">Завантажити CSV</a>
+  </div>
+
+  <div id="cache-status" class="msg-box"></div>
+
+  <table class="table" id="summary-report-table">
+    <thead>
+      <tr>
+        <th>ID складу</th>
+        <th>Назва складу</th>
+        <th>Адреса</th>
+        <th>Кількість позицій</th>
+        <th>Сумарна вартість</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h3 id="grand-total-label" class="total-highlight"></h3>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => initReportsPage());
+</script>
+{% endblock %}

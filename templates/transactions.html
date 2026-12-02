@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Транзакції — Inventory Management API{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Рух товарів (IN / OUT / TRANSFER)</h1>
+  <p class="muted">
+    Ліміт: до 50 транзакцій/хв на користувача (Redis). При OUT нижче min_stock_level надсилається email-сповіщення.
+  </p>
+
+  <form id="tx-create-form" class="form-grid-4">
+    <select id="tx-product" required></select>
+    <select id="tx-type" required>
+      <option value="IN">IN — Надходження</option>
+      <option value="OUT">OUT — Відвантаження</option>
+      <option value="TRANSFER">TRANSFER — Переміщення</option>
+    </select>
+    <input type="number" min="1" id="tx-qty" placeholder="Кількість" required>
+    <select id="tx-source">
+      <option value="">Склад-відправник (для OUT/TRANSFER)</option>
+    </select>
+    <select id="tx-target" class="span-2">
+      <option value="">Склад-отримувач (для IN/TRANSFER)</option>
+    </select>
+    <button type="submit" class="btn btn-primary span-2">Зафіксувати транзакцію</button>
+  </form>
+  <div id="tx-message" class="msg-box"></div>
+</section>
+
+<section class="card">
+  <h2>Історія транзакцій та фільтрація</h2>
+  <div class="toolbar">
+    <select id="filter-type">
+      <option value="">Усі типи</option>
+      <option value="IN">IN</option>
+      <option value="OUT">OUT</option>
+      <option value="TRANSFER">TRANSFER</option>
+    </select>
+    <select id="filter-warehouse">
+      <option value="">Усі склади</option>
+    </select>
+    <input type="datetime-local" id="filter-date-from">
+    <input type="datetime-local" id="filter-date-to">
+    <button type="button" id="filter-apply-btn" class="btn btn-secondary">Фільтрувати</button>
+  </div>
+
+  <table class="table" id="transactions-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Дата/час</th>
+        <th>Тип</th>
+        <th>Товар (SKU)</th>
+        <th>Кількість</th>
+        <th>Звідки</th>
+        <th>Куди</th>
+        <th>Хто провів</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => initTransactionsPage());
+</script>
+{% endblock %}

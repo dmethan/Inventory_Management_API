@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Склади — Inventory Management API{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Склади компанії</h1>
+  <p class="muted">Створення складів, редагування та перегляд динамічних залишків і вартості по кожному складу.</p>
+
+  <form id="warehouse-create-form" class="inline-form">
+    <input type="text" id="wh-name" placeholder="Назва складу" required>
+    <input type="text" id="wh-address" placeholder="Адреса складу" required>
+    <button type="submit" class="btn btn-primary">Додати склад</button>
+  </form>
+  <div id="wh-message" class="msg-box"></div>
+
+  <table class="table" id="warehouses-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Назва</th>
+        <th>Адреса</th>
+        <th>Дії</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section class="card" id="warehouse-detail-card" style="display:none;">
+  <h2 id="wh-detail-title">Залишки на складі</h2>
+  <p id="wh-detail-meta" class="muted"></p>
+  <table class="table" id="warehouse-items-table">
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>Товар</th>
+        <th>Ціна</th>
+        <th>Залишок</th>
+        <th>Вартість</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => initWarehousesPage());
+</script>
+{% endblock %}
