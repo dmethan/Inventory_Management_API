@@ -1,0 +1,21 @@
+# Python та віртуальні середовища
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Середовище та IDE
+.env
+.idea/
+.vscode/
+*.log
+
+# Статика та медіа при збірці
+staticfiles/
+media/
